@@ -1,0 +1,247 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enum definitions
+enum UserRole {
+  ADMIN
+  STAFF
+  MEMBER
+}
+
+enum MembershipStatus {
+  ACTIVE
+  INACTIVE
+  PENDING
+  EXPIRED
+}
+
+enum MembershipType {
+  BASICA
+  PREMIUM
+  VIP
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  MIXED
+}
+
+// Models
+model Organization {
+  id          String   @id @default(uuid())
+  name        String
+  address     String
+  phone       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       User[]
+  branches    Branch[]
+  memberships Membership[]
+  products    Product[]
+  categories  Category[]
+  promotions  Promotion[]
+}
+
+model User {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  password       String
+  fullName       String
+  birthDate      DateTime
+  role           UserRole
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  member         Member?
+  sales          Sale[]
+  attendances    Attendance[]
+
+  @@index([organizationId])
+}
+
+model Branch {
+  id        String   @id @default(uuid())
+  name      String
+  address   String
+  phone     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  members     Member[]
+  sales       Sale[]
+  attendances Attendance[]
+
+  @@index([organizationId])
+}
+
+model Member {
+  id                String           @id @default(uuid())
+  code              String           @unique // CLI-1001, CLI-1002, etc.
+  membershipType    MembershipType
+  membershipStatus  MembershipStatus
+  startDate         DateTime
+  expirationDate    DateTime
+  lastPaymentDate   DateTime?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  userId    String @unique
+  user      User   @relation(fields: [userId], references: [id])
+
+  branchId  String
+  branch    Branch @relation(fields: [branchId], references: [id])
+
+  attendances Attendance[]
+  sales       Sale[]
+
+  @@index([branchId])
+  @@index([membershipStatus])
+}
+
+model Membership {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  price       Decimal  @db.Decimal(10, 2)
+  duration    Int      // Días de duración
+  benefits    String[] // Lista de beneficios
+  gender      Gender
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  sales Sale[]
+
+  @@index([organizationId])
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  name        String
+  price       Decimal  @db.Decimal(10, 2)
+  stock       Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  saleItems SaleItem[]
+
+  @@index([organizationId])
+  @@index([categoryId])
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  products Product[]
+
+  @@index([organizationId])
+}
+
+model Promotion {
+  id             String   @id @default(uuid())
+  name           String
+  description    String?
+  discountPercent Decimal  @db.Decimal(5, 2)
+  startDate      DateTime
+  endDate        DateTime
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId])
+}
+
+model Sale {
+  id          String   @id @default(uuid())
+  total       Decimal  @db.Decimal(10, 2)
+  type        String   // 'membership' | 'product'
+  createdAt   DateTime @default(now())
+
+  branchId    String
+  branch      Branch @relation(fields: [branchId], references: [id])
+
+  userId      String
+  user        User   @relation(fields: [userId], references: [id])
+
+  memberId    String?
+  member      Member? @relation(fields: [memberId], references: [id])
+
+  membershipId String?
+  membership   Membership? @relation(fields: [membershipId], references: [id])
+
+  items       SaleItem[]
+
+  @@index([branchId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model SaleItem {
+  id        String  @id @default(uuid())
+  quantity  Int
+  price     Decimal @db.Decimal(10, 2)
+  subtotal  Decimal @db.Decimal(10, 2)
+
+  saleId    String
+  sale      Sale    @relation(fields: [saleId], references: [id])
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@index([saleId])
+}
+
+model Attendance {
+  id          String   @id @default(uuid())
+  checkInTime DateTime @default(now())
+
+  memberId String
+  member   Member @relation(fields: [memberId], references: [id])
+
+  branchId String
+  branch   Branch @relation(fields: [branchId], references: [id])
+
+  userId   String
+  user     User   @relation(fields: [userId], references: [id])
+
+  @@index([memberId])
+  @@index([branchId])
+  @@index([checkInTime])
+}
