@@ -12,8 +12,8 @@ export function AuthLayout({ children, maxWidth = 'md' }: AuthLayoutProps) {
   }[maxWidth]
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 px-4 py-12">
-      <div className={`${widthClass} w-full space-y-8 bg-white p-8 rounded-2xl shadow-xl`}>
+    <div className="min-h-screen flex items-center justify-center bg-dark-bg px-4 py-12">
+      <div className={`${widthClass} w-full space-y-8 bg-dark-card border border-dark-border p-8 rounded-2xl shadow-2xl`}>
         {children}
       </div>
     </div>

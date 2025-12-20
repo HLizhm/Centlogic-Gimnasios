@@ -18,9 +18,9 @@ export function LoadingButton({
   onClick
 }: LoadingButtonProps) {
   const variants = {
-    primary: 'bg-blue-600 hover:bg-blue-700 text-white',
-    secondary: 'bg-gray-600 hover:bg-gray-700 text-white',
-    outline: 'bg-white hover:bg-gray-50 text-gray-700 border border-gray-300'
+    primary: 'bg-accent-blue hover:bg-blue-600 text-white',
+    secondary: 'bg-dark-border hover:bg-gray-700 text-white',
+    outline: 'bg-transparent hover:bg-dark-border text-white border border-dark-border'
   }
 
   return (
@@ -28,7 +28,7 @@ export function LoadingButton({
       type={type}
       disabled={loading || disabled}
       onClick={onClick}
-      className={`group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all ${variants[variant]}`}
+      className={`group relative w-full flex justify-center py-3 px-4 text-sm font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-blue disabled:opacity-50 disabled:cursor-not-allowed transition-all ${variants[variant]}`}
     >
       {loading ? (
         <span className="flex items-center">

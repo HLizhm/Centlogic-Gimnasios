@@ -21,8 +21,8 @@ export function FormInput({
 }: FormInputProps) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-1">
-        {label} {required && <span className="text-red-500">*</span>}
+      <label htmlFor={id} className="block text-sm font-medium text-gray-300 mb-1">
+        {label} {required && <span className="text-accent-red">*</span>}
       </label>
       <input
         id={id}
@@ -30,7 +30,7 @@ export function FormInput({
         type={type}
         autoComplete={autoComplete}
         required={required}
-        className="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+        className="appearance-none relative block w-full px-4 py-3 bg-dark-bg border border-dark-border placeholder-gray-500 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-transparent transition"
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}

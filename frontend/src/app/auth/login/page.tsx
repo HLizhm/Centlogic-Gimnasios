@@ -55,7 +55,7 @@ export default function LoginPage() {
         <div className="flex items-center justify-end">
           <Link
             href="/auth/forgot-password"
-            className="text-sm font-medium text-blue-600 hover:text-blue-500 transition"
+            className="text-sm font-medium text-accent-blue hover:text-blue-400 transition"
           >
             ¿Olvidaste tu contraseña?
           </Link>
@@ -66,11 +66,11 @@ export default function LoginPage() {
         </LoadingButton>
 
         <div className="text-center">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-400">
             ¿No tienes una cuenta?{' '}
             <Link
               href="/auth/register"
-              className="font-medium text-blue-600 hover:text-blue-500 transition"
+              className="font-medium text-accent-blue hover:text-blue-400 transition"
             >
               Registra tu gimnasio aquí
             </Link>
@@ -78,12 +78,12 @@ export default function LoginPage() {
         </div>
       </form>
 
-      <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-        <p className="text-xs font-semibold text-yellow-800 mb-2">🔧 Credenciales de prueba:</p>
-        <div className="text-xs text-yellow-700 space-y-1">
-          <p><strong>Admin:</strong> admin@gym.com / password123</p>
-          <p><strong>Staff:</strong> staff@gym.com / password123</p>
-          <p><strong>Member:</strong> member@gym.com / password123</p>
+      <div className="mt-6 p-4 bg-dark-bg border border-dark-border rounded-lg">
+        <p className="text-xs font-semibold text-gray-400 mb-2">🔧 Credenciales de prueba:</p>
+        <div className="text-xs text-gray-500 space-y-1">
+          <p><strong className="text-accent-purple">Admin:</strong> admin@gym.com / password123</p>
+          <p><strong className="text-accent-blue">Staff:</strong> staff@gym.com / password123</p>
+          <p><strong className="text-accent-green">Member:</strong> member@gym.com / password123</p>
         </div>
       </div>
     </AuthLayout>
